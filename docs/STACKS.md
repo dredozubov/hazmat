@@ -65,6 +65,7 @@ The integration schema and the hard limits on what any manifest is allowed to do
 | `opentofu-plan` | manual activation | ✓ | Same shape as `terraform-plan`, OpenTofu binary. |
 | `kubernetes-render` | `Chart.yaml`, `kustomization.yaml`, `helmfile.yaml` | ✓ | Render, lint, and template only. `KUBECONFIG` and `~/.kube` are explicitly NOT in scope; cluster operations are out of native containment by design. |
 | `docker` | `Dockerfile`, `compose.*.{yml,yaml}`, `.devcontainer/` | ⊘ | The integration manifest is a thin UX surface over the existing Tier 3 Docker Sandbox mode. Docker commands do not work in native containment; the manifest's warning points at `--docker=sandbox`. See [tier3-docker-sandboxes.md](tier3-docker-sandboxes.md). |
+| `floo` | manual activation | ◐ | Guidance-only manifest for the Floo remote MCP server (`https://api.getfloo.com/mcp`). Grants no read dirs and no env passthrough: `FLOO_KEY` is a credential, so configure OAuth or a dedicated key inside the contained harness profile. Needs the default network mode, not `--network none`. |
 
 ## Project tooling
 

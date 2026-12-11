@@ -1306,6 +1306,29 @@ func TestKubernetesRenderIntegrationDoesNotGrantClusterCredentialPath(t *testing
 	}
 }
 
+func TestFlooIntegrationDoesNotGrantCredentialPassthrough(t *testing.T) {
+	spec, err := loadBuiltinIntegrationSpec("floo")
+	if err != nil {
+		t.Fatalf("loadBuiltinIntegrationSpec(floo): %v", err)
+	}
+	if len(spec.Session.EnvPassthrough) != 0 {
+		t.Errorf("floo must declare empty env_passthrough, got %v", spec.Session.EnvPassthrough)
+	}
+	if len(spec.Session.ReadDirs) != 0 {
+		t.Errorf("floo must declare no read_dirs, got %v", spec.Session.ReadDirs)
+	}
+	if safeEnvKeys["FLOO_KEY"] {
+		t.Errorf("%q must not be in safeEnvKeys (Floo API credential)", "FLOO_KEY")
+	}
+	joined := strings.Join(spec.Warnings, "\n")
+	if !strings.Contains(joined, "https://api.getfloo.com/mcp") {
+		t.Errorf("floo warnings must name the remote MCP endpoint, got %v", spec.Warnings)
+	}
+	if !strings.Contains(joined, "FLOO_KEY is intentionally NOT passed through") {
+		t.Errorf("floo warnings must state the credential boundary, got %v", spec.Warnings)
+	}
+}
+
 func TestSafeEnvKeysExcludesKubernetesClusterAndPluginVectors(t *testing.T) {
 	for _, key := range []string{"KUBECONFIG", "KUBECTL_PLUGINS_PATH", "HELM_PLUGINS", "HELM_REGISTRY_CONFIG", "HELM_REPOSITORY_CONFIG"} {
 		if safeEnvKeys[key] {

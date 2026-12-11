@@ -1,0 +1,17 @@
+integration:
+  name: floo
+  version: 1
+  description: Floo remote MCP server for building and running production web apps (no credentials granted)
+
+session:
+  env_passthrough: []
+
+warnings:
+  - "Activate this integration explicitly for Floo workflows: hazmat claude --integration floo. It grants no read dirs and no environment passthrough; it only surfaces this guidance at session start."
+  - "Floo is a remote MCP server (Streamable HTTP at https://api.getfloo.com/mcp; docs at https://getfloo.com/docs/guides/mcp), so it needs the default network mode, not --network none. A remote MCP server is mediation only, not containment: see docs/recipes/mcp-servers.md."
+  - "FLOO_KEY is intentionally NOT passed through. Integrations may only pass safe selectors, never credentials. Configure the Floo MCP server inside the contained harness profile instead, using OAuth or a dedicated Floo API key scoped to this workflow, and do not load unrelated MCP servers in the same session."
+  - "Floo tools can deploy and run production apps with Postgres, auth, scheduled jobs, and storage. Treat deploy and delete tool calls as production changes and preview the session contract first with hazmat explain --integration floo."
+
+commands:
+  explain: hazmat explain --integration floo
+  claude: hazmat claude --integration floo
